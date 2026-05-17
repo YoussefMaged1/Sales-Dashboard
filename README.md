@@ -1,4 +1,4 @@
-# Lab 3 — Power BI (sales.pbix)
+# Power BI (sales.pbix)
 
 ## Overview
 This repository item documents the work performed in `sales.pbix` (Power BI Desktop file). The file contains data loading, transformation, modeling, DAX measures, and report pages created during the lab session.
