@@ -1,0 +1,7 @@
+role 'Dynamic RLS'
+	modelPermission: read
+
+	tablePermission 'Security Table' = [Email] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = b480e70b1e8a4ea9bd404fe2c7eb6620
+

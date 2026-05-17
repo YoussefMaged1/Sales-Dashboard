@@ -1,0 +1,204 @@
+table 'Fact table'
+	lineageTag: db3ed2a9-a78d-477e-86e5-95a69474af61
+
+	column OrderDetailID
+		dataType: int64
+		formatString: 0
+		lineageTag: 07964768-86a0-4169-999c-ec069874049d
+		summarizeBy: count
+		sourceColumn: OrderDetailID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eb7dfcf-4063-4071-84d1-ba4074f7c942
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: becc3d63-d7f6-489e-8996-9a960c691357
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6f5bfcb3-2e45-4f11-a204-f3b9be3a07ec
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c4e8781c-80b4-40f5-a2a9-1512a3450344
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StatusID
+		dataType: int64
+		formatString: 0
+		lineageTag: dbea735b-0b34-40a9-a358-70e3707cf642
+		summarizeBy: none
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnlineOrderFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: c5e67951-c069-46d5-b6d3-73946ee79267
+		summarizeBy: sum
+		sourceColumn: OnlineOrderFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 43c3ed7b-9d17-4c7a-a0fc-7c2e02cc10c3
+		summarizeBy: count
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c748164-369b-40c0-8096-a5d04114a8d4
+		summarizeBy: count
+		sourceColumn: SalesPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 80ae8354-3c17-49ca-9cf5-9d76658540cc
+		summarizeBy: none
+		sourceColumn: TerritoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipMethodID
+		dataType: int64
+		formatString: 0
+		lineageTag: f4c50e41-b25a-4f83-911b-c3ebfad24da9
+		summarizeBy: none
+		sourceColumn: ShipMethodID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 98a2a907-be78-4c6d-8a83-1ba1e82f83d4
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQty
+		dataType: int64
+		formatString: 0
+		lineageTag: d2d18158-cc42-4f3e-aa7b-70fa755e04ee
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 9818d527-51f4-4619-9627-8769fdb6bdc1
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineTotal
+		dataType: double
+		lineageTag: aa0fb864-bedd-4c4e-ba1c-1f8a2b0e4270
+		summarizeBy: sum
+		sourceColumn: LineTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TaxAmt
+		dataType: double
+		lineageTag: 962251a3-5fee-412b-8f91-ea82832841c0
+		summarizeBy: sum
+		sourceColumn: TaxAmt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Freight
+		dataType: double
+		lineageTag: 54cdd6ac-a0cb-497d-ba4d-e811219eee08
+		summarizeBy: sum
+		sourceColumn: Freight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalDue
+		dataType: double
+		lineageTag: 46bb4674-dd6a-4e2e-b02f-07b68857abfe
+		summarizeBy: sum
+		sourceColumn: TotalDue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tax %' = ```
+			
+			 Divide(
+			    'Fact table'[TaxAmt],
+			    'Fact table'[LineTotal]
+			 )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 49b36ff6-470b-4442-bbb2-c8a4b482b4c1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact table' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\youss\OneDrive\Desktop\ITI\25- Power Bi\Day 3\Sales.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"OrderDetailID", Int64.Type}, {"OrderID", Int64.Type}, {"OrderDate", type date}, {"DueDate", type date}, {"ShipDate", type date}, {"StatusID", Int64.Type}, {"Status", type text}, {"OnlineOrderFlag", Int64.Type}, {"CustomerID", Int64.Type}, {"SalesPersonID", Int64.Type}, {"TerritoryID", Int64.Type}, {"Territory", type text}, {"TerritoryGroup", type text}, {"ShipMethodID", Int64.Type}, {"ShipMethod", type text}, {"ProductID", Int64.Type}, {"Product", type text}, {"ProductSubCategory", type text}, {"ProductCategory", type text}, {"OrderQty", Int64.Type}, {"UnitPrice", type number}, {"LineTotal", type number}, {"TaxAmt", type number}, {"Freight", type number}, {"TotalDue", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Status", "Territory", "TerritoryGroup", "ShipMethod", "Product", "ProductSubCategory", "ProductCategory"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

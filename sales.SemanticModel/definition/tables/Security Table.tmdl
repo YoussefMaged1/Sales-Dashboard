@@ -1,0 +1,35 @@
+table 'Security Table'
+	lineageTag: f23f13d8-612e-4519-be66-c8f0dc584f1a
+
+	column Email
+		dataType: string
+		lineageTag: 39dab38e-5cf2-4884-b61f-b9e1cfe80daf
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Territory
+		dataType: string
+		lineageTag: 63d5f32f-9522-401b-9199-004b09118b78
+		summarizeBy: none
+		sourceColumn: Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Security Table' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\youss\OneDrive\Desktop\ITI\25- Power Bi\Day 3\Security_Table.xlsx"), null, true),
+				    #"Security Table_Sheet" = Source{[Item="Security Table",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(#"Security Table_Sheet",{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Email", type text}, {"Territory", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

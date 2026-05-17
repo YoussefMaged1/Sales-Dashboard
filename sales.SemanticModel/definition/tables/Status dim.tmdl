@@ -1,0 +1,37 @@
+table 'Status dim'
+	lineageTag: 84126152-567d-4d12-97a9-d1d8127735c4
+
+	column StatusID
+		dataType: int64
+		formatString: 0
+		lineageTag: d353c78d-d81a-4c50-acea-ff9f2d6194e8
+		summarizeBy: none
+		sourceColumn: StatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f745001b-aa40-4f90-a2b6-2538e36c1a8f
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Status dim' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\youss\OneDrive\Desktop\ITI\25- Power Bi\Day 3\Sales.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"OrderDetailID", Int64.Type}, {"OrderID", Int64.Type}, {"OrderDate", type date}, {"DueDate", type date}, {"ShipDate", type date}, {"StatusID", Int64.Type}, {"Status", type text}, {"OnlineOrderFlag", Int64.Type}, {"CustomerID", Int64.Type}, {"SalesPersonID", Int64.Type}, {"TerritoryID", Int64.Type}, {"Territory", type text}, {"TerritoryGroup", type text}, {"ShipMethodID", Int64.Type}, {"ShipMethod", type text}, {"ProductID", Int64.Type}, {"Product", type text}, {"ProductSubCategory", type text}, {"ProductCategory", type text}, {"OrderQty", Int64.Type}, {"UnitPrice", type number}, {"LineTotal", type number}, {"TaxAmt", type number}, {"Freight", type number}, {"TotalDue", type number}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"OrderDetailID", "StatusID", "Status"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Removed Other Columns",{"OrderDetailID"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

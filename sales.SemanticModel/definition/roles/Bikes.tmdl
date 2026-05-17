@@ -1,0 +1,7 @@
+role Bikes
+	modelPermission: read
+
+	tablePermission 'Product dim' = [ProductCategory] == "Bikes"
+
+	annotation PBI_Id = 79a02ee4b2944b68ac7b3f470803b4a6
+

@@ -1,0 +1,44 @@
+table 'Territory dim'
+	lineageTag: 903f2dc0-c2b3-4d91-abfc-5e482d6d5d25
+
+	column TerritoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7af34d89-026e-4f38-8dbe-409d69ae219d
+		summarizeBy: none
+		sourceColumn: TerritoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Territory
+		dataType: string
+		lineageTag: c2d37922-64ec-4d09-8805-20a6295f7c5a
+		summarizeBy: none
+		sourceColumn: Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryGroup
+		dataType: string
+		lineageTag: c292aefb-f263-4915-a0d8-4daca02e8da7
+		summarizeBy: none
+		sourceColumn: TerritoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Territory dim' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\youss\OneDrive\Desktop\ITI\25- Power Bi\Day 3\Sales.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"OrderDetailID", Int64.Type}, {"OrderID", Int64.Type}, {"OrderDate", type date}, {"DueDate", type date}, {"ShipDate", type date}, {"StatusID", Int64.Type}, {"Status", type text}, {"OnlineOrderFlag", Int64.Type}, {"CustomerID", Int64.Type}, {"SalesPersonID", Int64.Type}, {"TerritoryID", Int64.Type}, {"Territory", type text}, {"TerritoryGroup", type text}, {"ShipMethodID", Int64.Type}, {"ShipMethod", type text}, {"ProductID", Int64.Type}, {"Product", type text}, {"ProductSubCategory", type text}, {"ProductCategory", type text}, {"OrderQty", Int64.Type}, {"UnitPrice", type number}, {"LineTotal", type number}, {"TaxAmt", type number}, {"Freight", type number}, {"TotalDue", type number}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"TerritoryID", "Territory", "TerritoryGroup"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

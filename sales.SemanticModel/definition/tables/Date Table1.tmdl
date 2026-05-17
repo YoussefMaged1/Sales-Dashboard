@@ -1,0 +1,25 @@
+table 'Date Table1'
+	lineageTag: 55ac4c2c-70b8-42c8-aa8d-858f9518bd25
+
+	column Date
+		formatString: General Date
+		lineageTag: a3f0cdb6-b514-484c-9dbf-454987e9148f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: d995b45a-d11f-4fc7-a3f1-929f9a596fbd
+			defaultHierarchy: LocalDateTable_4efde1a5-ef07-41bb-adac-3abec2c1f3c7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Table1' = calculated
+		mode: import
+		source = ```
+				CALENDARAUTO() 
+				```
+
+	annotation PBI_Id = bb0333a71ed24dc8b32e3fdf4e26921a
+

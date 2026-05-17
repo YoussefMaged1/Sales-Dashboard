@@ -1,0 +1,46 @@
+relationship fb6c9ede-07ae-c5b0-1b7f-2e7a82640a90
+	fromColumn: 'Fact table'.StatusID
+	toColumn: 'Status dim'.StatusID
+
+relationship ad54f4e3-fcdb-452a-b22a-21637c5c2c94
+	fromColumn: 'Fact table'.ShipMethodID
+	toColumn: 'Shipmethod dim'.ShipMethodID
+
+relationship 6008e1d3-b776-8158-f3d1-a18a24181a0f
+	fromColumn: 'Fact table'.TerritoryID
+	toColumn: 'Territory dim'.TerritoryID
+
+relationship a823f8ac-2c24-5e09-b560-c21e1e4956c9
+	fromColumn: 'Fact table'.ProductID
+	toColumn: 'Product dim'.ProductID
+
+relationship d995b45a-d11f-4fc7-a3f1-929f9a596fbd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Date Table1'.Date
+	toColumn: LocalDateTable_4efde1a5-ef07-41bb-adac-3abec2c1f3c7.Date
+
+relationship a32efa96-4250-4245-83b0-e32435e14d8b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Date Table3'.Date
+	toColumn: LocalDateTable_02e9ff6e-f1a7-4ea7-823c-0500e81241f6.Date
+
+relationship 6ae7cfc7-893e-877f-c08c-821861001002
+	isActive: false
+	fromColumn: 'Fact table'.DueDate
+	toColumn: 'Date Table2'.Date
+
+relationship 4ce31b71-c5f4-b102-703e-552b113a991b
+	fromColumn: 'Fact table'.OrderDate
+	toColumn: 'Date Table2'.Date
+
+relationship dcb5ffc6-ff36-a957-315b-56ec3292a506
+	isActive: false
+	fromColumn: 'Fact table'.ShipDate
+	toColumn: 'Date Table2'.Date
+
+relationship d8143dc7-ae36-8308-3c73-2daec49509e0
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: 'Security Table'.Territory
+	toColumn: 'Territory dim'.Territory
+

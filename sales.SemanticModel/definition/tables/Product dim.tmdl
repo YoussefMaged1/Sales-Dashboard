@@ -1,0 +1,52 @@
+table 'Product dim'
+	lineageTag: c72d9c4a-62f2-4597-b709-a5cc346883e1
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 81391204-e808-4cec-9172-fc014fc4246b
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 1da85f8f-3182-49d0-93b1-8ac79242cc28
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubCategory
+		dataType: string
+		lineageTag: 4423cbeb-d72b-4b93-8533-6099209a124e
+		summarizeBy: none
+		sourceColumn: ProductSubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategory
+		dataType: string
+		lineageTag: d5b2c869-7f75-43eb-b12d-d2ee81c4f9d0
+		summarizeBy: none
+		sourceColumn: ProductCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product dim' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\youss\OneDrive\Desktop\ITI\25- Power Bi\Day 3\Sales.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"OrderDetailID", Int64.Type}, {"OrderID", Int64.Type}, {"OrderDate", type date}, {"DueDate", type date}, {"ShipDate", type date}, {"StatusID", Int64.Type}, {"Status", type text}, {"OnlineOrderFlag", Int64.Type}, {"CustomerID", Int64.Type}, {"SalesPersonID", Int64.Type}, {"TerritoryID", Int64.Type}, {"Territory", type text}, {"TerritoryGroup", type text}, {"ShipMethodID", Int64.Type}, {"ShipMethod", type text}, {"ProductID", Int64.Type}, {"Product", type text}, {"ProductSubCategory", type text}, {"ProductCategory", type text}, {"OrderQty", Int64.Type}, {"UnitPrice", type number}, {"LineTotal", type number}, {"TaxAmt", type number}, {"Freight", type number}, {"TotalDue", type number}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"ProductID", "Product", "ProductSubCategory", "ProductCategory"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

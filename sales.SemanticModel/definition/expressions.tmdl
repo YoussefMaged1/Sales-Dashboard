@@ -1,0 +1,13 @@
+expression Sales =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Users\youss\OneDrive\Desktop\ITI\25- Power Bi\Day 3\Sales.xlsx"), null, true),
+		    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+		    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"OrderDetailID", Int64.Type}, {"OrderID", Int64.Type}, {"OrderDate", type date}, {"DueDate", type date}, {"ShipDate", type date}, {"StatusID", Int64.Type}, {"Status", type text}, {"OnlineOrderFlag", Int64.Type}, {"CustomerID", Int64.Type}, {"SalesPersonID", Int64.Type}, {"TerritoryID", Int64.Type}, {"Territory", type text}, {"TerritoryGroup", type text}, {"ShipMethodID", Int64.Type}, {"ShipMethod", type text}, {"ProductID", Int64.Type}, {"Product", type text}, {"ProductSubCategory", type text}, {"ProductCategory", type text}, {"OrderQty", Int64.Type}, {"UnitPrice", type number}, {"LineTotal", type number}, {"TaxAmt", type number}, {"Freight", type number}, {"TotalDue", type number}})
+		in
+		    #"Changed Type"
+	lineageTag: 163f598c-ab92-407b-ace8-4513f648dad7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Sales","Fact table","Status dim","Territory dim","Shipmethod dim","Product dim","Measurments","Security Table"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Fact table'
+ref table DateTableTemplate_2b67898d-69e4-4d63-84c8-35bc2e246a88
+ref table 'Status dim'
+ref table 'Territory dim'
+ref table 'Shipmethod dim'
+ref table 'Product dim'
+ref table Measurments
+ref table 'Date Table1'
+ref table LocalDateTable_4efde1a5-ef07-41bb-adac-3abec2c1f3c7
+ref table 'Date Table2'
+ref table 'Date Table3'
+ref table LocalDateTable_02e9ff6e-f1a7-4ea7-823c-0500e81241f6
+ref table 'Security Table'
+ref table Parameter
+
+ref role 'Dynamic RLS'
+ref role Bikes
+
+ref cultureInfo en-US
+
